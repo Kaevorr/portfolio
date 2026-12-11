@@ -1,68 +1,335 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Kaevorr — software developer. Current project, coding timeline, and technical skills.">
-<meta name="theme-color" content="#0c0b12">
-<title>Kaevorr | Developer</title>
-<style>
-:root{color-scheme:dark;--bg:#0c0b12;--text:#f5f3fa;--muted:#a5a2b4;--line:rgba(198,181,255,.14);--accent:#b5a0ff;--surface:rgba(20,18,31,.78)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;min-height:100svh;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;display:flex;flex-direction:column}body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 0%,#39235b60,transparent 43%),radial-gradient(ellipse at 100% 65%,#27245265,transparent 44%),radial-gradient(ellipse at 50% 100%,#1e173b60,transparent 50%)}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:4px}.shell{width:min(100% - 48px,1000px);margin-inline:auto}header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:#0c0b12d9;backdrop-filter:blur(18px)}nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:600 15px ui-monospace,SFMono-Regular,Consolas,monospace;color:#c5b5ff;white-space:nowrap}.navlinks{display:flex;align-items:center;gap:25px;font-size:13px;color:var(--muted)}.navlinks a:hover{color:var(--text)}.github{display:inline-flex;align-items:center;gap:8px}.github svg{width:17px;height:17px;fill:currentColor}main{flex:1}.hero{padding:76px 0 56px;text-align:center}.eyebrow{color:var(--muted);font:500 12px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.17em;text-transform:uppercase;margin:0 0 15px}.hero h1{margin:0;font-size:clamp(58px,10vw,105px);font-weight:750;letter-spacing:-.075em;line-height:1.02;background:linear-gradient(105deg,#f4efff 18%,#b6a0ff 58%,#8975e8);background-clip:text;-webkit-background-clip:text;color:transparent}.hero h2{font-size:clamp(17px,3vw,23px);font-weight:400;color:var(--muted);margin:18px 0 24px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.button{padding:10px 17px;border:1px solid var(--line);border-radius:9px;background:#ffffff06;font-size:13px;font-weight:550;transition:background .2s,border-color .2s,transform .2s}.button.primary{color:#e7dcff;border-color:#a78bfa65;background:#a78bfa20}.button:hover{background:#a78bfa24;border-color:#a78bfa80;transform:translateY(-2px)}.skills{padding:0 0 60px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;gap:12px}.section-head h2{margin:0;font-size:23px;font-weight:650;letter-spacing:-.035em}.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.skill{padding:17px 20px 19px;border:1px solid var(--line);background:var(--surface);border-radius:12px;transition:transform .2s,border-color .2s}.skill:hover{transform:translateY(-2px);border-color:#a78bfa65}.skill-label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.skill-label strong{font-weight:550;font-size:14px}.skill-label span{color:#c5b5ff;font:12px ui-monospace,SFMono-Regular,Consolas,monospace}.track{height:5px;border-radius:100px;background:#b5a0ff17;overflow:hidden}.fill{display:block;width:var(--level);height:100%;border-radius:100px;background:linear-gradient(90deg,#7759dc,#b69bff);transform-origin:left;animation:grow .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--delay,0ms)}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px}footer .shell{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}footer a:hover{color:var(--text)}@media(max-width:560px){.shell{width:calc(100% - 36px)}nav{min-height:62px}.navlinks{gap:15px}.hero{padding:64px 0 42px}.skills-grid{grid-template-columns:1fr}.skills{padding-bottom:42px}.skill{padding:15px 17px 17px}.section-head h2{font-size:21px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-.portfolio-section{padding-bottom:48px}
-.project-card{padding:24px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(115deg,#a78bfa13,transparent 72%),var(--surface)}
-.project-card h3,.timeline h3{margin:0;font-size:17px;font-weight:650}
-.project-card p,.timeline p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.project-card p{max-width:65ch}
-.project-card a{display:inline-block;margin-top:14px;color:#c5b5ff;font-size:13px;font-weight:550}
-.project-card a:hover{text-decoration:underline}
-.timeline{list-style:none;margin:0 0 0 6px;padding:0 0 0 24px;border-left:1px solid var(--line)}
-.timeline li{position:relative;padding-bottom:22px}
-.timeline li:last-child{padding-bottom:0}
-.timeline li::before{content:'';position:absolute;top:6px;left:-29px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
-.timeline .milestone-date{display:block;margin-bottom:5px;color:#c5b5ff;font:12px ui-monospace,SFMono-Regular,Consolas,monospace}
-@media(max-width:560px){.portfolio-section{padding-bottom:34px}.project-card{padding:18px}.navlinks{gap:12px}}
-@media(max-width:360px){nav{gap:10px}.navlinks{gap:9px;font-size:12px}.github svg{display:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kaevorr's developer portfolio. Browse current work, GitHub projects, and coding experience.">
+  <meta name="theme-color" content="#100c18">
+  <title>Kaevorr | Developer</title>
+  <style>
+    :root {
+      --bg: #100c18;
+      --surface: #191222;
+      --text: #f8effb;
+      --muted: #bdb0c7;
+      --purple: #c5a8ff;
+      --pink: #f2a6d9;
+      --line: #d7a9ff29;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse 60% 650px at 81% 0%, #38204d96, transparent),
+                  radial-gradient(ellipse 58% 580px at 0% 30%, #291b3a7a, transparent), var(--bg);
+      font: 16px/1.6 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    .shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1px solid var(--line);
+      background: #100c18e8;
+      backdrop-filter: blur(18px);
+    }
+    .site-nav, .nav-links, .actions, .section-head, .site-footer .shell {
+      display: flex;
+      align-items: center;
+    }
+    .site-nav { min-height: 68px; justify-content: space-between; gap: 18px; }
+    .brand { color: var(--purple); font: 600 14px var(--mono); white-space: nowrap; }
+    .nav-links { gap: clamp(16px, 3vw, 34px); color: var(--muted); font-size: 14px; }
+    .nav-links a:hover, .site-footer a:hover { color: var(--pink); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      align-items: center;
+      gap: clamp(28px, 7vw, 96px);
+      padding-block: clamp(56px, 9vw, 112px);
+    }
+    .intro-label, .project-label, .milestone-date {
+      font: 600 12px/1.4 var(--mono);
+      color: var(--purple);
+      letter-spacing: .08em;
+    }
+    .intro-label { margin-bottom: 12px; }
+    .hero h1 {
+      width: fit-content;
+      font-size: clamp(56px, 9vw, 108px);
+      line-height: 1.02;
+      letter-spacing: -.085em;
+      font-weight: 790;
+      color: #eed8ff;
+      background: linear-gradient(108deg, #faf1ff 5%, #d0aaff 52%, #f2a6d9 96%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .role-heading { margin-top: 16px; font: 500 clamp(16px, 2.1vw, 23px)/1.45 var(--mono); color: var(--pink); }
+    .hero-role { position: relative; }
+    .hero-role.is-typing::after {
+      position: absolute;
+      inset-inline-start: calc(100% + .24em);
+      inset-block-start: .1em;
+      width: 2px;
+      height: 1em;
+      background: var(--pink);
+      content: '';
+    }
+    .intro-copy { max-width: 37ch; margin-top: 18px; color: var(--muted); font-size: clamp(15px, 1.7vw, 17px); }
+    .actions { flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 17px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 650;
+      transition: border-color .18s, background-color .18s;
+    }
+    .button:hover { border-color: var(--purple); background-color: #c5a8ff14; }
+    .button-primary { color: #221331; border-color: transparent; background: linear-gradient(110deg, #c6a7ff, #f2b1df); }
+    .button-primary:hover { border-color: #f9e6ff; background: #e0bbff; }
+    .current-project {
+      overflow: hidden;
+      min-width: 0;
+      border: 1px solid #d7a9ff40;
+      border-radius: 19px;
+      background: var(--surface);
+      box-shadow: 0 24px 64px #08060b73;
+    }
+    .project-art {
+      min-height: clamp(125px, 17vw, 198px);
+      background:
+        radial-gradient(ellipse 36% 53% at 68% 75%, #ffb4e5a3, transparent),
+        repeating-radial-gradient(ellipse 68% 118% at 86% 110%, #ecc3ff32 0 1px, transparent 2px 15px),
+        radial-gradient(ellipse at 85% 94%, #b751a8, transparent 70%),
+        linear-gradient(142deg, #211633 16%, #4b2969 65%, #6c3983);
+    }
+    .project-info { padding: clamp(20px, 3vw, 30px); overflow-wrap: anywhere; }
+    .project-label { margin-bottom: 8px; }
+    .project-info h3 { font-size: clamp(21px, 2.5vw, 28px); line-height: 1.25; letter-spacing: -.035em; }
+    .project-info p, .work-card p, .timeline p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+    .project-info .text-link { display: inline-block; margin-top: 16px; }
+    .portfolio-section { padding-block: 36px 0; border-top: 1px solid var(--line); }
+    .section-head { justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .section-head h2 { font-size: clamp(23px, 3.4vw, 34px); line-height: 1.2; letter-spacing: -.045em; }
+    .text-link { color: var(--purple); font-size: 13px; font-weight: 650; }
+    .text-link:hover { color: var(--pink); text-decoration: underline; text-underline-offset: 4px; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #241834, var(--surface) 68%);
+      transition: border-color .18s;
+    }
+    .work-card:hover { border-color: #d7a9ff70; }
+    .work-card h3, .timeline h3 { font-size: 17px; line-height: 1.35; }
+    .work-card .text-link { width: fit-content; margin-top: auto; }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(28px, 5vw, 64px);
+      margin-block: clamp(42px, 6vw, 76px);
+    }
+    .timeline { list-style: none; margin: 0 0 0 5px; padding: 0 0 0 23px; border-left: 1px solid #cb9bfd66; }
+    .timeline li { position: relative; padding-bottom: 24px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      position: absolute;
+      top: 5px;
+      left: -28px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 4px var(--bg);
+      content: '';
+    }
+    .milestone-date { display: block; margin-bottom: 7px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .skill { padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+    .skill-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .skill-label strong { font-size: 13px; font-weight: 600; }
+    .skill-label span { color: var(--purple); font: 12px var(--mono); }
+    .track { height: 4px; overflow: hidden; border-radius: 10px; background: #c5a8ff24; }
+    .fill { display: block; width: var(--level); height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a785f5, #eb9bce); }
+    .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .site-footer .shell { justify-content: space-between; gap: 16px; padding-block: 21px; }
+    @media (max-width: 760px) {
+      .shell { width: calc(100% - 40px); }
+      .hero, .detail-grid { grid-template-columns: 1fr; }
+      .hero { row-gap: 34px; }
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      html { scroll-padding-top: 102px; }
+      .site-nav { align-items: flex-start; flex-direction: column; justify-content: center; gap: 10px; padding-block: 12px; }
+      .nav-links { font-size: 13px; }
+      .hero { padding-block: 44px; }
+      .work-grid { grid-template-columns: 1fr; gap: 10px; }
+      .portfolio-section { padding-top: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-<header><nav class="shell" aria-label="Main navigation"><a class="brand" href="#home">&lt;kaevorr /&gt;</a><div class="navlinks"><a href="#project">Project</a><a href="#timeline">Timeline</a><a href="#skills">Skills</a><a class="github" href="https://github.com/Kaevorr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.77 10.77 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.24 2.69.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.09c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>GitHub</a></div></nav></header>
-<main class="shell" id="home">
-<section class="hero" aria-labelledby="name"><p class="eyebrow">Hello, I'm</p><h1 id="name">Kaevorr.</h1><h2>Software Developer</h2><div class="actions"><a class="button primary" href="#project">Current project</a><a class="button" href="https://github.com/Kaevorr" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></section>
+  <header class="site-header">
+    <nav class="shell site-nav" aria-label="Main navigation">
+      <a class="brand" href="#home">&lt;kaevorr /&gt;</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#skills">Skills</a>
+        <a href="https://github.com/Kaevorr" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
 
-<section class="portfolio-section" id="project" aria-labelledby="project-title">
-  <div class="section-head"><h2 id="project-title">Current project</h2></div>
-  <article class="project-card">
-    <!-- Edit the project name and description here. Uncomment the link and replace its URL when ready. -->
-    <h3>Project to be announced</h3>
-    <p>I'll share what I'm working on here soon.</p>
-    <!-- <a href="https://example.com">View project ↗</a> -->
-  </article>
-</section>
+  <main class="shell" id="home">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="intro-label">Hello, I'm</p>
+        <h1 id="name">Kaevorr.</h1>
+        <h2 class="role-heading" aria-label="Software Developer, FiveM Developer, Roblox Developer"><span class="hero-role" id="hero-role" aria-hidden="true">Software Developer</span></h2>
+        <p class="intro-copy">I build for FiveM and Roblox, and work on software and web projects.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#work">View my work <span aria-hidden="true">↓</span></a>
+          <a class="button" href="https://github.com/Kaevorr" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <section class="current-project" id="project" aria-labelledby="project-title">
+        <div class="project-art" aria-hidden="true"></div>
+        <div class="project-info">
+          <h2 class="project-label" id="project-title">Current project</h2>
+          <!-- Edit your project name and description here. Uncomment and update the link when ready. -->
+          <h3>Project to be announced</h3>
+          <p>I'll share what I'm working on here soon.</p>
+          <!-- <a class="text-link" href="https://example.com">View project ↗</a> -->
+        </div>
+      </section>
+    </section>
 
-<section class="portfolio-section" id="timeline" aria-labelledby="timeline-title">
-  <div class="section-head"><h2 id="timeline-title">Coding timeline</h2></div>
-  <ol class="timeline" role="list">
-    <li>
-      <span class="milestone-date">Around <time datetime="2021">2021</time></span>
-      <h3>Started coding</h3>
-      <p>I started with Lua, HTML, CSS, and Python.</p>
-    </li>
-    <li>
-      <span class="milestone-date">Around <time datetime="2023">2023</time></span>
-      <h3>Picked up more languages</h3>
-      <p>I started working with C#, C++, JavaScript, and Rust.</p>
-    </li>
-  </ol>
-</section>
+    <section class="portfolio-section" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <a class="text-link" href="https://github.com/Kaevorr?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub ↗</a>
+      </div>
+      <div class="work-grid">
+        <article class="work-card">
+          <div>
+            <h3>JellyNext</h3>
+            <p>A Jellyfin plugin for personalized Trakt recommendations and new seasons.</p>
+          </div>
+          <a class="text-link" href="https://github.com/Kaevorr/jellynext" target="_blank" rel="noopener noreferrer" aria-label="JellyNext on GitHub">View repository ↗</a>
+        </article>
+        <article class="work-card">
+          <div>
+            <h3>Jellyfin Cinematic</h3>
+            <p>A theme for Jellyfin Web with redesigned library shelves and a dedicated music dashboard.</p>
+          </div>
+          <a class="text-link" href="https://github.com/Kaevorr/Jellyfin-Styleing" target="_blank" rel="noopener noreferrer" aria-label="Jellyfin Cinematic on GitHub">View repository ↗</a>
+        </article>
+        <article class="work-card">
+          <div>
+            <h3>Victory</h3>
+            <p>An Xbox Series compatibility layer fork tuned for NVIDIA RTX cards.</p>
+          </div>
+          <a class="text-link" href="https://github.com/Kaevorr/Mine" target="_blank" rel="noopener noreferrer" aria-label="Victory on GitHub">View repository ↗</a>
+        </article>
+      </div>
+    </section>
 
-<section class="skills" id="skills" aria-labelledby="skills-title"><div class="section-head"><h2 id="skills-title">Technical skills</h2></div><div class="skills-grid">
-<article class="skill"><div class="skill-label"><strong>Lua</strong><span>85%</span></div><div class="track" role="meter" aria-label="Lua proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="fill" style="--level:85%;--delay:0ms"></span></div></article>
-<article class="skill"><div class="skill-label"><strong>C#</strong><span>82%</span></div><div class="track" role="meter" aria-label="C# proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><span class="fill" style="--level:82%;--delay:55ms"></span></div></article>
-<article class="skill"><div class="skill-label"><strong>C++</strong><span>80%</span></div><div class="track" role="meter" aria-label="C++ proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span class="fill" style="--level:80%;--delay:110ms"></span></div></article>
-<article class="skill"><div class="skill-label"><strong>JavaScript</strong><span>85%</span></div><div class="track" role="meter" aria-label="JavaScript proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="fill" style="--level:85%;--delay:165ms"></span></div></article>
-<article class="skill"><div class="skill-label"><strong>HTML</strong><span>85%</span></div><div class="track" role="meter" aria-label="HTML proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="fill" style="--level:85%;--delay:220ms"></span></div></article>
-<article class="skill"><div class="skill-label"><strong>CSS</strong><span>85%</span></div><div class="track" role="meter" aria-label="CSS proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="fill" style="--level:85%;--delay:275ms"></span></div></article>
-<article class="skill"><div class="skill-label"><strong>Rust</strong><span>80%</span></div><div class="track" role="meter" aria-label="Rust proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span class="fill" style="--level:80%;--delay:330ms"></span></div></article>
-<article class="skill"><div class="skill-label"><strong>Python</strong><span>83%</span></div><div class="track" role="meter" aria-label="Python proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="83"><span class="fill" style="--level:83%;--delay:385ms"></span></div></article>
-</div></section></main><footer><div class="shell"><span>© Kaevorr</span><a href="https://github.com/Kaevorr" target="_blank" rel="noopener noreferrer">github.com/Kaevorr ↗</a></div></footer></body></html>
+    <div class="detail-grid">
+      <section class="portfolio-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-head"><h2 id="timeline-title">Coding timeline</h2></div>
+        <ol class="timeline" role="list">
+          <li>
+            <span class="milestone-date">Around <time datetime="2021">2021</time></span>
+            <h3>Started coding</h3>
+            <p>I started with Lua, HTML, CSS, and Python.</p>
+          </li>
+          <li>
+            <span class="milestone-date">Around <time datetime="2023">2023</time></span>
+            <h3>Picked up more languages</h3>
+            <p>I started working with C#, C++, JavaScript, and Rust.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="portfolio-section" id="skills" aria-labelledby="skills-title">
+        <div class="section-head"><h2 id="skills-title">Technical skills</h2></div>
+        <div class="skills-grid">
+          <article class="skill"><div class="skill-label"><strong>Lua</strong><span>85%</span></div><div class="track" role="meter" aria-label="Lua proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="fill" style="--level:85%"></span></div></article>
+          <article class="skill"><div class="skill-label"><strong>C#</strong><span>82%</span></div><div class="track" role="meter" aria-label="C# proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><span class="fill" style="--level:82%"></span></div></article>
+          <article class="skill"><div class="skill-label"><strong>C++</strong><span>80%</span></div><div class="track" role="meter" aria-label="C++ proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span class="fill" style="--level:80%"></span></div></article>
+          <article class="skill"><div class="skill-label"><strong>JavaScript</strong><span>85%</span></div><div class="track" role="meter" aria-label="JavaScript proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="fill" style="--level:85%"></span></div></article>
+          <article class="skill"><div class="skill-label"><strong>HTML</strong><span>85%</span></div><div class="track" role="meter" aria-label="HTML proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="fill" style="--level:85%"></span></div></article>
+          <article class="skill"><div class="skill-label"><strong>CSS</strong><span>85%</span></div><div class="track" role="meter" aria-label="CSS proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="fill" style="--level:85%"></span></div></article>
+          <article class="skill"><div class="skill-label"><strong>Rust</strong><span>80%</span></div><div class="track" role="meter" aria-label="Rust proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span class="fill" style="--level:80%"></span></div></article>
+          <article class="skill"><div class="skill-label"><strong>Python</strong><span>83%</span></div><div class="track" role="meter" aria-label="Python proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="83"><span class="fill" style="--level:83%"></span></div></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="shell"><span>© Kaevorr</span><a href="https://github.com/Kaevorr" target="_blank" rel="noopener noreferrer">github.com/Kaevorr ↗</a></div></footer>
+  <script>
+    const role = document.getElementById('hero-role');
+    const titles = [role.textContent, 'FiveM Developer', 'Roblox Developer'];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const titlePause = 1800;
+    let titleIndex = 0;
+    let characterCount = titles[0].length;
+    let deleting = true;
+    let timer;
+  
+    function updateRole() {
+      const title = titles[titleIndex];
+      characterCount += deleting ? -1 : 1;
+      role.textContent = title.slice(0, characterCount) || '\u00a0';
+  
+      if (characterCount === 0) {
+        titleIndex = (titleIndex + 1) % titles.length;
+        deleting = false;
+        timer = window.setTimeout(updateRole, 230);
+      } else if (characterCount === title.length) {
+        deleting = true;
+        timer = window.setTimeout(updateRole, titlePause);
+      } else {
+        timer = window.setTimeout(updateRole, deleting ? 40 : 75);
+      }
+    }
+  
+    function resetRole() {
+      window.clearTimeout(timer);
+      titleIndex = 0;
+      characterCount = titles[0].length;
+      deleting = true;
+      role.textContent = titles[0];
+      role.classList.toggle('is-typing', !reducedMotion.matches);
+      if (!reducedMotion.matches) {
+        timer = window.setTimeout(updateRole, titlePause);
+      }
+    }
+  
+    reducedMotion.addEventListener('change', resetRole);
+    resetRole();
+  </script>
+</body>
+</html>
